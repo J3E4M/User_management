@@ -1,0 +1,185 @@
+/* ================================================= */
+/* User Detail Page Styles                           */
+/* ================================================= */
+.detail-container {
+    max-width: 800px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease; /* ปรับให้ช้าลงนิดนึงให้ดูนุ่มขึ้น */
+}
+
+/* --- 1. ปุ่มย้อนกลับ (Back Button) --- */
+.back-btn {
+    background: white; /* ใส่พื้นหลังสีขาวเพื่อให้มีเงาชัด */
+    border: 1px solid #e2e8f0; /* เพิ่มขอบจางๆ */
+    color: #395479;
+    font-size: 16px; /* ปรับขนาดฟอนต์ให้พอดี */
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    
+    /* ✅ หัวใจสำคัญ: Transition */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.back-btn:hover {
+    background-color: #ffffff;
+    color: #2563eb; /* เปลี่ยนสีตัวหนังสือเป็นสีฟ้าเข้มตอนชี้ */
+    border-color: #bfdbfe;
+    
+    /* ✅ หัวใจสำคัญ: ลอยขึ้น + เงา */
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Card หลัก --- */
+.detail-card {
+    background: white;
+    border-radius: 24px; /* มุมมนขึ้น */
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    /* สามารถใส่ animation ตอนโหลดเข้ามาได้ */
+    animation: slideUp 0.5s ease;
+}
+
+.detail-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 3rem 2.5rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* --- 2. Avatar (รูปโปรไฟล์) --- */
+.detail-avatar-large {
+    width: 90px;
+    height: 90px;
+    background-color: rgba(255,255,255,0.2);
+    border: 4px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #fff;
+    
+    /* ✅ เพิ่มลูกเล่นตอนชี้ */
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    cursor: default;
+}
+
+.detail-avatar-large:hover {
+    transform: scale(1.1) rotate(5deg); /* ขยายใหญ่และหมุนนิดหน่อย */
+    border-color: #fff;
+    background-color: rgba(255,255,255,0.3);
+}
+
+.detail-title h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.username-badge {
+    background-color: rgba(255,255,255,0.15);
+    padding: 0.35rem 1rem;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.detail-body {
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    background-color: #fcfcfc;
+}
+
+/* --- 3. ส่วนข้อมูล (Sections) --- */
+/* ปรับ Section ให้เหมือนการ์ดย่อยๆ เพื่อให้ลอยได้สวย */
+.detail-section {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid #f1f5f9;
+    
+    /* ✅ เตรียม Transition ไว้ */
+    transition: all 0.3s ease;
+}
+
+/* ✅ Effect ตอนเอาเมาส์ชี้ที่กล่องข้อมูล */
+.detail-section:hover {
+    transform: translateY(-7px); /* ลอยขึ้น */
+    box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1); /* เงาฟุ้งๆ ด้านล่าง */
+    border-color: #e2e8f0;
+}
+
+.detail-section h3 {
+    color: #334155;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+/* เพิ่มลูกเล่นตอนชี้ที่แต่ละแถวด้วย */
+.info-row:hover {
+    background-color: #f8fafc;
+}
+
+.info-row .label {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.info-row .value {
+    color: #1e293b;
+    font-weight: 600;
+    text-align: right;
+}
+
+.info-row .link {
+    color: #6366f1;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.info-row .link:hover { 
+    color: #4338ca;
+    text-decoration: underline; 
+}
+
+.italic { font-style: italic; color: #64748b; }
+
+/* Animation ตอนเปิดหน้า */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
